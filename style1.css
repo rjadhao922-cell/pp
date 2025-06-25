@@ -1,0 +1,105 @@
+/* *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: poppins;
+  }
+   */
+  
+  
+  .h1,.cimg{
+    width:100%;
+    height:500px;
+    top:0;
+    background-image:url('image/faq.jpeg');
+    background-size:cover;
+    background-position:bottom;
+    /* justify-content:center; */
+    align-items:center; 
+     /* display:flex;
+     */
+     }
+     
+  
+ a{
+    font-size: 25px;
+    /* padding-left: 10px;
+    padding-right: 10px; */
+    color: aliceblue;
+    
+    text-decoration: none;
+    
+}
+.whatsapp button{
+    border-radius: 20px;
+    background-color: green;
+    border: none;
+}
+img{
+    border-top: 5px;
+    padding-right: 10px;
+    
+    /* padding-top: 10px; */
+}
+.h2{
+    padding-left: 200px;
+    padding-top: 100px;
+}
+/* div.popup-container{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    display: none;
+  }
+  
+  div.popup-container div.popup{
+    background-color: #f0f0f0;
+    width: 350px;
+    border-radius: 5px;
+    padding: 20px 25px 30px 25px;
+  }
+  
+  div.popup-container div.popup h2{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    color:#ff5e00;
+  }
+  
+  div.popup-container div.popup h2 button{
+    border: none;
+    background-color: transparent;
+    outline: none;
+    font-size: 18px;
+    font-weight: 550;
+    color:#ff5e00;
+  }
+  
+  div.popup-container div.popup input{
+    width: 100%;
+    margin-bottom: 20px;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid #ff5e00;
+    border-radius: 0;
+    padding: 5px 0;
+    font-weight: 550;
+    font-size: 14px;
+    outline: none;
+  } */
+ 
+  
+
+  
+
+

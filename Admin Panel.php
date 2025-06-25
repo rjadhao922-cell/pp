@@ -1,0 +1,299 @@
+<?php
+  session_start();
+  session_regenerate_id(true);
+  if(!isset($_SESSION['AdminLoginID']))
+  {
+   header("location: form.php");
+  }
+?>
+<?php include('connection.php');
+error_reporting(0);
+$query="SELECT * FROM `registered_user`";
+$data=mysqli_query($con, $query);
+// FOR TOTAL USER 
+$total=mysqli_num_rows($data);
+// echo $total;
+$query1="SELECT * FROM `contact_us`";
+$data1=mysqli_query($con, $query1);
+// FOR TOTAL USER 
+$total1=mysqli_num_rows($data1);
+// echo $total;
+?>
+<?php 
+
+$query2="SELECT * FROM `course`";
+$data2=mysqli_query($con, $query2);
+// FOR TOTAL USER 
+// $total=mysqli_num_rows($data);
+// echo $total;
+
+$total2=mysqli_num_rows($data2);
+// echo $total;
+if($total2 != 0)
+{
+    ?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>home</title>
+
+   <!-- font awesome cdn link  -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
+
+   <!-- custom css file link  -->
+   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="css/stylea.css">
+
+</head>
+<body>
+
+<header class="header">
+   
+   <section class="flex">
+
+      <a href="home.html" class="logo">DASHBOARD</a>
+
+      <!-- <form action="search.html" method="post" class="search-form">
+         <input type="text" name="search_box" required placeholder="search courses..." maxlength="100">
+         <button type="submit" class="fas fa-search"></button>
+      </form> -->
+
+      <div class="icons">
+         <div id="menu-btn" class="fas fa-bars"></div>
+         <div id="search-btn" class="fas fa-search"></div>
+         <div id="user-btn" class="fas fa-user"></div>
+         <div id="toggle-btn" class="fas fa-sun"></div>
+      </div>
+
+      <div class="profile">
+         <img src="images/pic-1.jpg" class="image" alt="">
+         <h3 class="name"><?php echo $_SESSION['AdminLoginID'] ?></h3>
+         <!-- <p class="role">studen</p> -->
+         <a href="logouta.php" class="btn">LOGOUT</a>
+         <!-- <div class="flex-btn">
+            <a href="login.html" class="option-btn">login</a>
+            <a href="register.html" class="option-btn">register</a>
+         </div> -->
+      </div>
+
+   </section>
+
+</header>   
+
+<div class="side-bar">
+
+   <div id="close-btn">
+      <i class="fas fa-times"></i>
+   </div>
+
+   <div class="profile">
+      <img src="images/pic-1.jpg" class="image" alt="">
+      <h3 class="name"><?php echo $_SESSION['AdminLoginID'] ?></h3>
+      <!-- <p class="role">studen</p> -->
+      <a href="logouta.php" class="btn">LOGOUT</a>
+   </div>
+
+   <nav class="navbar">
+      <a href="Admin Panel.php"><i class="fas fa-home"></i><span>home</span></a>
+      <!-- <a href="courses.html"><i class="fas fa-graduation-cap"></i><span>courses</span></a> -->
+      <a href="crud/display.php"><i class="fas fa-edit"></i><span>Update/Delete</span></a>
+      <a href="video/cr.php"><i class="fas fa-upload"></i><span>Course Register</span></a>
+
+      <a href="contact/display.php"><i class="fas fa-headset"></i><span>contact us</span></a>
+
+	</nav>
+
+</div>
+
+<section class="home-grid">
+
+   <h1 class="heading">quick options</h1>
+
+   <div class="box-container">
+
+      
+	  <div class="box">
+         <h3 class="title">NO. of Student</h3>
+         <p class="likes">Total Registers : <span><?php echo $total;?></span></p>
+         
+      </div>
+	  <div class="box">
+         <h3 class="title">NO. of Contacts</h3>
+         <p class="likes">Total Contact : <span><?php echo $total1;?></span></p>
+         
+      </div>
+   
+      <div class="box">
+         <h3 class="title">NO. of Courses</h3>
+         <p class="likes">Total Course : <span><?php echo $total2;?></span></p>
+         
+      </div>
+
+
+   </div>
+
+</section>
+ 
+<div class="container">
+<hr>
+  <h1 class="heading" style="color:#ff5e00;">Courses</h1>
+<hr>
+  <div class="box-container">
+
+  <?php 
+  while($result2=mysqli_fetch_assoc($data2))
+    {
+  ?>
+    <?php echo" <div class='box'>
+          <img src='$result2[thumb]'>
+          <h3> $result2[cname]</h3>
+          <p>$result2[cdesc]</p>
+          
+     </div>
+     ";?>
+           <!-- <a href='http://localhost/p/coursedis.php?id=$result[vid]' class='btn'>Continue</a> -->
+
+<?php
+    }
+  }
+  else
+     {
+         echo"No records found";
+     }
+
+?>
+ </div>
+</div>
+
+<!-- <section class="courses">
+
+   <h1 class="heading">our courses</h1>
+
+   <div class="box-container">
+
+      <div class="box">
+         <div class="tutor">
+            <img src="images/pic-2.jpg" alt="">
+            <div class="info">
+               <h3>john deo</h3>
+               <span>21-10-2022</span>
+            </div>
+         </div>
+         <div class="thumb">
+            <img src="images/thumb-1.png" alt="">
+            <span>10 videos</span>
+         </div>
+         <h3 class="title">complete HTML tutorial</h3>
+         <a href="playlist.html" class="inline-btn">view playlist</a>
+      </div>
+
+      <div class="box">
+         <div class="tutor">
+            <img src="images/pic-3.jpg" alt="">
+            <div class="info">
+               <h3>john deo</h3>
+               <span>21-10-2022</span>
+            </div>
+         </div>
+         <div class="thumb">
+            <img src="images/thumb-2.png" alt="">
+            <span>10 videos</span>
+         </div>
+         <h3 class="title">complete CSS tutorial</h3>
+         <a href="playlist.html" class="inline-btn">view playlist</a>
+      </div>
+
+      <div class="box">
+         <div class="tutor">
+            <img src="images/pic-4.jpg" alt="">
+            <div class="info">
+               <h3>john deo</h3>
+               <span>21-10-2022</span>
+            </div>
+         </div>
+         <div class="thumb">
+            <img src="images/thumb-3.png" alt="">
+            <span>10 videos</span>
+         </div>
+         <h3 class="title">complete JS tutorial</h3>
+         <a href="playlist.html" class="inline-btn">view playlist</a>
+      </div>
+
+      <div class="box">
+         <div class="tutor">
+            <img src="images/pic-5.jpg" alt="">
+            <div class="info">
+               <h3>john deo</h3>
+               <span>21-10-2022</span>
+            </div>
+         </div>
+         <div class="thumb">
+            <img src="images/thumb-4.png" alt="">
+            <span>10 videos</span>
+         </div>
+         <h3 class="title">complete Boostrap tutorial</h3>
+         <a href="playlist.html" class="inline-btn">view playlist</a>
+      </div>
+
+      <div class="box">
+         <div class="tutor">
+            <img src="images/pic-6.jpg" alt="">
+            <div class="info">
+               <h3>john deo</h3>
+               <span>21-10-2022</span>
+            </div>
+         </div>
+         <div class="thumb">
+            <img src="images/thumb-5.png" alt="">
+            <span>10 videos</span>
+         </div>
+         <h3 class="title">complete JQuery tutorial</h3>
+         <a href="playlist.html" class="inline-btn">view playlist</a>
+      </div>
+
+      <div class="box">
+         <div class="tutor">
+            <img src="images/pic-7.jpg" alt="">
+            <div class="info">
+               <h3>john deo</h3>
+               <span>21-10-2022</span>
+            </div>
+         </div>
+         <div class="thumb">
+            <img src="images/thumb-6.png" alt="">
+            <span>10 videos</span>
+         </div>
+         <h3 class="title">complete SASS tutorial</h3>
+         <a href="playlist.html" class="inline-btn">view playlist</a>
+      </div>
+
+   </div>
+
+   <div class="more-btn">
+      <a href="courses.html" class="inline-option-btn">view all courses</a>
+   </div>
+
+</section> -->
+<!-- custom js file link  -->
+<script src="js/script.js"></script>
+
+   
+</body>
+</html>
+<!--  -->
+
+<!-- <?php
+ if(isset($_POST['logout']))
+	{
+	session_destroy();
+	header("location: form.php");
+	}
+?> -->
+
+
+<!-- </body>
+</html> -->
